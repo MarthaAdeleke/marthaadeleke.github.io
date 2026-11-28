@@ -1844,7 +1844,9 @@
     .nav-brand {
       display: inline-flex;
       align-items: center;
-      font-family: var(--display);
+      /* Body typeface rather than the display face: the wordmark in the bar sits
+         beside the nav links, not with the big Kaneda lockups. */
+      font-family: var(--body);
       font-size: 16px;
       font-weight: 700;
       letter-spacing: 0;
