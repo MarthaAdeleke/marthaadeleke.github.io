@@ -130,15 +130,15 @@
   }
   .nav-link:hover { background-size: 100% 1px; }
 
-  /* The current page keeps the underline that hover draws, in accent and at
-     2px, so it reads as a state rather than as a link under the cursor. It
-     replaces a dot that sat inside the link box and cost it 16px, pushing the
-     word 64 from its neighbour where every other pair sat at 48; a background
-     is not a box, so this costs the row nothing. Declared after :hover, which
-     it ties with on specificity, so the current page holds its 2px accent when
-     the cursor crosses it - there is nowhere for that click to go. */
+  /* The current page keeps the underline that hover draws, at 2px, so it reads
+     as a state rather than as a link under the cursor. No colour of its own:
+     the base rule paints the line in currentColor, so it is the ink of the word
+     it sits under. It replaces a dot that sat inside the link box and cost it
+     16px, pushing the word 64 from its neighbour where every other pair sat at
+     48; a background is not a box, so this costs the row nothing. Declared
+     after :hover, which it ties with on specificity, so the current page holds
+     its 2px when the cursor crosses it - that click has nowhere to go. */
   .nav-link[aria-current="page"] {
-    background-image: linear-gradient(var(--accent), var(--accent));
     background-size: 100% 2px;
   }
 
