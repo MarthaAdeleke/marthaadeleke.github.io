@@ -564,8 +564,8 @@
 
   /* Layered avatar: each part is an exported SVG placed by its Figma inset
      percentages inside a shared 48px box. Figma clips the stack with a round
-     blob (assets/avatar/bg.svg); a circle matches it to well under a pixel here
-     and avoids mask-mode support gaps. */
+     blob; a circle matches it to well under a pixel here and avoids mask-mode
+     support gaps. */
   .avatar {
     position: relative;
     width: 48px;
