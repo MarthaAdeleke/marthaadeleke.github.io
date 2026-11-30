@@ -938,25 +938,6 @@
     background: var(--paper);
   }
 
-  .about-hero {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 64px;
-    width: 100%;
-  }
-
-  .about-hero__lead {
-    /* The frame sets this at 1039 of its 1360 column, which in the browser wraps
-       a word earlier than it does in Figma - leaving the first line 87px short
-       and the block lopsided above a full-width photo. It spans the column
-       instead, the same as the hero text on every other page. */
-    width: 100%;
-    font-size: 32px;
-    font-weight: 600;
-    line-height: 1.6;
-  }
-
   .about-body {
     display: flex;
     flex-direction: column;
@@ -2095,7 +2076,6 @@
     .note__title { font-size: 18px; }
 
     .about { gap: 48px; padding: 40px var(--gutter) 96px; }
-    .about-hero__lead { width: 100%; font-size: 22px; }
     .about-body { gap: 48px; }
     .about-section { flex-direction: column; gap: 24px; padding-bottom: 47px; }
     .about-section__content { width: 100%; gap: 20px; }
