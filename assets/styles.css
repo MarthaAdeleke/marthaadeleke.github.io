@@ -1063,6 +1063,11 @@
     white-space: nowrap;
   }
 
+  /* The rows space the year away from the detail. This one carries no year, so
+     without this the button would fall to the left edge instead of sitting
+     under the summaries it belongs to. */
+  .experience__desc--action { justify-content: flex-end; }
+
   .experience__detail {
     display: flex;
     flex-direction: column;
