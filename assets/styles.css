@@ -139,10 +139,10 @@
     flex-shrink: 0;
   }
 
+  /* Uppercase comes from .btn, which this is one of. */
   .nav-cta {
     font-size: 14px;
     letter-spacing: 0;
-    text-transform: uppercase;
   }
 
   /* Figma strokes sit inside the frame bounds, so padding is the design value
@@ -160,8 +160,12 @@
     box-shadow: 1px 3px 0 0 var(--ink);
     font-weight: 700;
     white-space: nowrap;
+    text-transform: uppercase;
     transition: transform 160ms ease, box-shadow 160ms ease;
   }
+  /* The copied state swaps the address itself into the label, and an
+     uppercased email is only harder to read, so it keeps its own case. */
+  .btn.is-copied .btn__label { text-transform: none; }
   .btn:hover { transform: translate(1px, 3px); box-shadow: 0 0 0 0 var(--ink); }
 
   .btn--case { border-radius: 24px; }
@@ -962,6 +966,7 @@
     font-weight: 600;
     line-height: 1.6;
     white-space: nowrap;
+    text-transform: uppercase;
   }
 
   /* Figma sets this column to 904px against an "About Me" label, which measures
@@ -1022,6 +1027,7 @@
     font-weight: 600;
     line-height: 1.6;
     white-space: nowrap;
+    text-transform: uppercase;
   }
 
   .experience__desc {
