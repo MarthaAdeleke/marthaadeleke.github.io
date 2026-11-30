@@ -64,7 +64,12 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 24px;
+    /* The links are 48 apart, so the wordmark that heads them has to be 48 from
+       the first one too - at 24 it sat half a step closer and read as part of
+       the menu. The bar's other gap, between the menu and the CTA, is not a
+       gap you can see: .nav-menu grows into the free space, so what shows
+       there is the width of its empty tail. */
+    gap: 48px;
     padding: 20px var(--gutter);
     background: var(--paper);
   }
