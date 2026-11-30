@@ -299,14 +299,23 @@
     menu.style.transform = shift ? "translateX(" + shift + "px)" : "";
   }
 
+  // The room beside the mark is its own width, so measuring it before the
+  // display face lands books the fallback's width instead - a good deal wider,
+  // and never corrected. Everything that places the mark waits for the face,
+  // with a timeout in case it never arrives.
+  function whenReady(fn) {
+    if (!document.fonts || !document.fonts.ready) { fn(); return; }
+    var done = false;
+    var once = function () { if (!done) { done = true; fn(); } };
+    document.fonts.ready.then(once);
+    setTimeout(once, 1500);
+  }
+
   // Only the homepage has a hero lockup to hand over. Everywhere else the
   // wordmark is the page's own, and the stylesheet starts it hidden for the
-  // handoff - so it has to be shown here or it would never appear. Its width
-  // settles with the display face and again at every bar width, so the room
-  // beside it is measured on both.
+  // handoff - so it has to be shown here or it would never appear.
   if (!headline) {
-    park();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(park);
+    whenReady(park);
     var parkTimer;
     addEventListener("resize", function () {
       clearTimeout(parkTimer);
@@ -416,24 +425,22 @@
     settle();
   }
 
-  if (reduced.matches) {
-    settle();
-  } else if (document.fonts && document.fonts.ready) {
-    // The lockup is sized off the display face, so measuring before it lands
-    // would aim at the wrong geometry.
-    document.fonts.ready.then(start);
-    setTimeout(function () { if (!geo) start(); }, 1500);
-  } else {
-    start();
-  }
+  // The lockup is sized off the display face, so measuring before it lands
+  // would aim at the wrong geometry - and so would the room beside the mark.
+  whenReady(reduced.matches ? settle : start);
 
   addEventListener("scroll", onScroll, { passive: true });
 
   var resizeTimer;
   addEventListener("resize", function () {
-    if (reduced.matches) return;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { measure(); frame(); }, 150);
+    resizeTimer = setTimeout(function () {
+      // Still no motion for a reader who asked for none - but the room beside
+      // the mark is a width, and widths change.
+      if (reduced.matches) { park(); return; }
+      measure();
+      frame();
+    }, 150);
   });
 
   var onPref = function (e) { if (e.matches) { stop(); } else { start(); } };
