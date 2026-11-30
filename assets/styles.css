@@ -281,7 +281,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 48px;
+    gap: 58px;
     width: 100%;
     max-width: 1238px;
   }
@@ -309,7 +309,6 @@
     gap: 8px;
     width: 100%;
   }
-  .stats p { white-space: nowrap; }
   .stats b { font-weight: 700; }
 
   .feature--right { align-items: center; justify-content: flex-end; }
@@ -320,9 +319,9 @@
 
   .media {
     position: relative;
-    flex: 0 1 352px;
+    flex: 0 1 462px;
     margin: 0;
-    aspect-ratio: 352 / 232;
+    aspect-ratio: 462 / 250;
     border-radius: 12px;
     overflow: hidden;
     background: var(--paper);
@@ -2043,7 +2042,6 @@
     .content { flex-direction: column; align-items: flex-start; gap: 32px; }
     .feature { flex: 0 0 auto; width: 100%; }
     .feature__label { max-width: none; }
-    .stats p { white-space: normal; }
     .media { order: -1; flex: 0 0 auto; width: 100%; }
 
     /* Kaneda Gothic sets MARTHA at 2.013em and ADELEKE at 2.035em, so the pair is
