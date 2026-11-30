@@ -1007,13 +1007,20 @@
     white-space: nowrap;
   }
 
+  /* Figma sets this column to 904px against an "About Me" label, which measures
+     91 and leaves room to spare. A longer label pushes the pair past the row:
+     "Tools and Methods" is 179, so 40 + 179 + 904 overran a 1100 viewport by 23
+     and scrolled the page sideways. max-width: 100% can't catch it, since the
+     row is the full 1020 and the column is only 904. Letting the column shrink
+     does - it holds 904 wherever that fits and gives the label the rest where
+     it doesn't, so the right edge stays on the gutter line either way. */
   .about-section__content {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    flex-shrink: 0;
     gap: 24px;
     width: 904px;
+    min-width: 0;
     max-width: 100%;
   }
   .about-section__content p {
