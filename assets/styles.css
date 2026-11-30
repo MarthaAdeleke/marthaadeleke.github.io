@@ -524,13 +524,17 @@
     height: 289.264px;
   }
 
+  /* Figma draws the card at a flat 400x262, but the longest testimonial needs
+     286 to set, and a fixed height with overflow:hidden simply swallowed its
+     last line. The card holds 262 as a floor and grows for the text it has;
+     the slot's 289 still contains it, so the row does not move. */
   .quote {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
     width: 400px;
-    height: 262px;
+    min-height: 262px;
     margin: 0;
     padding: 32px 24px;
     border-radius: 8px;
