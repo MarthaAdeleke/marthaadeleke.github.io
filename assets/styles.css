@@ -130,18 +130,16 @@
   }
   .nav-link:hover { background-size: 100% 1px; }
 
+  /* The current page keeps the underline that hover draws, in accent and at
+     2px, so it reads as a state rather than as a link under the cursor. It
+     replaces a dot that sat inside the link box and cost it 16px, pushing the
+     word 64 from its neighbour where every other pair sat at 48; a background
+     is not a box, so this costs the row nothing. Declared after :hover, which
+     it ties with on specificity, so the current page holds its 2px accent when
+     the cursor crosses it - there is nowhere for that click to go. */
   .nav-link[aria-current="page"] {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .nav-link[aria-current="page"]::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex-shrink: 0;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-size: 100% 2px;
   }
 
   /* Uppercase comes from .btn, which this is one of. */
@@ -2002,6 +2000,18 @@
       border-bottom: 1px solid rgba(14, 14, 12, 0.14);
       /* The hover underline sweep reads as a glitch on a full-width row. */
       background-image: none;
+    }
+    /* Which takes the current page's underline with it, so in here it keeps the
+       dot. Stacked rows have no rhythm across for it to break, and against a
+       full-width row it marks the line the way a bullet would. */
+    .nav-panel .nav-link[aria-current="page"] { gap: 8px; }
+    .nav-panel .nav-link[aria-current="page"]::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
     }
     .nav-panel .nav-cta { align-self: flex-start; margin-top: 24px; }
 
