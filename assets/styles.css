@@ -82,8 +82,22 @@
      the reference composition is untouched. */
   .nav-panel { display: contents; }
 
-  /* Both of these belong to the mobile bar alone. */
-  .nav-brand,
+  /* The wordmark heads the bar at every width. It keeps its place from the
+     start - so nothing shifts when it appears - and the scroll handoff fades it
+     in as the hero name arrives on top of it. Without scripting there is no
+     handoff, so it is simply visible. */
+  .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--body);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .js .nav-brand { opacity: 0; }
+
+  /* The toggle belongs to the mobile bar alone. */
   .nav-toggle { display: none; }
 
   .nav-link {
@@ -203,6 +217,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    /* The scroll handoff scales this toward the bar from its own top-left. */
+    transform-origin: left top;
     gap: 36px;
     width: 100%;
     font-family: var(--display);
@@ -1841,19 +1857,6 @@
     }
     /* The fixed bar is out of flow, so the page keeps its own height. */
     body { padding-top: var(--nav-h); }
-    .nav-brand {
-      display: inline-flex;
-      align-items: center;
-      /* Body typeface rather than the display face: the wordmark in the bar sits
-         beside the nav links, not with the big Kaneda lockups. */
-      font-family: var(--body);
-      font-size: 16px;
-      /* Lighter and tighter than a button: a wordmark at this size does not need
-         their weight, and in sentence case it takes negative tracking well. */
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
 
     .nav-toggle {
       display: inline-flex;

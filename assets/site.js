@@ -264,3 +264,130 @@
     });
   });
 })();
+
+/* Hero-to-header handoff: as the page scrolls, the hero name shrinks and
+   travels into the bar, handing over to the wordmark that sits there. The
+   transform is tied to scroll position rather than played as an animation, so
+   it runs backwards when the reader scrolls back up.
+
+   Its own block, like the others here: the reveal script returns early under
+   reduced motion, and this needs to decide for itself what to do about it. */
+(function () {
+  var headline = document.querySelector(".headline");
+  var navbar = document.querySelector(".navbar");
+  var brand = navbar && navbar.querySelector(".nav-brand");
+  if (!brand) return;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Only the homepage has a hero lockup to hand over. Everywhere else the
+  // wordmark is the page's own, and the stylesheet starts it hidden for the
+  // handoff - so it has to be shown here or it would never appear.
+  if (!headline) {
+    brand.style.opacity = "1";
+    return;
+  }
+
+  // Nothing moves for a reader who asked for less motion: the wordmark is
+  // simply there, and the hero name stays where the layout puts it.
+  function settle() {
+    brand.style.opacity = "1";
+    headline.style.transform = "";
+    headline.style.opacity = "";
+    [].forEach.call(headline.children, function (w) { w.style.opacity = ""; });
+  }
+
+  var geo = null;
+
+  function measure() {
+    headline.style.transform = "none";
+    var h = headline.getBoundingClientRect();
+    var b = brand.getBoundingClientRect();
+    var stacked = getComputedStyle(headline).flexDirection.indexOf("column") === 0;
+    // Match the wordmark against one line of the lockup, not the whole block:
+    // stacked on a phone it is two lines deep and would scale to half the size.
+    var lineH = stacked ? h.height / headline.children.length : h.height;
+    geo = {
+      stacked: stacked,
+      docTop: h.top + window.scrollY,
+      left: h.left,
+      targetLeft: b.left,
+      targetTop: b.top,
+      scale: lineH ? b.height / lineH : 1,
+      // The handoff completes just as the lockup would have left the viewport.
+      distance: Math.max(160, h.top + window.scrollY + h.height - navbar.getBoundingClientRect().height)
+    };
+  }
+
+  function between(v, lo, hi) {
+    return Math.min(1, Math.max(0, (v - lo) / (hi - lo)));
+  }
+
+  function frame() {
+    if (!geo) return;
+    var p = Math.min(1, Math.max(0, window.scrollY / geo.distance));
+    var dx = (geo.targetLeft - geo.left) * p;
+    // Interpolating the lockup's position on screen, rather than its offset,
+    // holds it in view for the whole journey: left to the offset it outran the
+    // page, disappeared above the bar in the middle of the travel and dropped
+    // back for the landing. Here it simply shrinks from where it sits into the
+    // bar, with the page sliding up behind it.
+    var top = geo.docTop + (geo.targetTop - geo.docTop) * p;
+    var dy = top - (geo.docTop - window.scrollY);
+    var s = 1 + (geo.scale - 1) * p;
+
+    headline.style.transform = "translate(" + dx + "px, " + dy + "px) scale(" + s + ")";
+    headline.style.opacity = String(1 - between(p, 0.72, 0.97));
+    brand.style.opacity = String(between(p, 0.72, 0.95));
+
+    // Two lines cannot become one by transform alone, so on a phone the second
+    // line leaves early and the first carries the movement.
+    if (geo.stacked && headline.children.length > 1) {
+      headline.children[1].style.opacity = String(1 - between(p, 0.12, 0.45));
+    }
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { frame(); ticking = false; });
+  }
+
+  function start() {
+    // The reveal rules put a 700ms transition on anything that reveals, which
+    // would lag a transform driven by the scroll wheel.
+    headline.style.transition = "none";
+    headline.style.willChange = "transform, opacity";
+    measure();
+    frame();
+  }
+
+  function stop() {
+    headline.style.willChange = "";
+    settle();
+  }
+
+  if (reduced.matches) {
+    settle();
+  } else if (document.fonts && document.fonts.ready) {
+    // The lockup is sized off the display face, so measuring before it lands
+    // would aim at the wrong geometry.
+    document.fonts.ready.then(start);
+    setTimeout(function () { if (!geo) start(); }, 1500);
+  } else {
+    start();
+  }
+
+  addEventListener("scroll", onScroll, { passive: true });
+
+  var resizeTimer;
+  addEventListener("resize", function () {
+    if (reduced.matches) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { measure(); frame(); }, 150);
+  });
+
+  var onPref = function (e) { if (e.matches) { stop(); } else { start(); } };
+  if (reduced.addEventListener) reduced.addEventListener("change", onPref);
+})();
