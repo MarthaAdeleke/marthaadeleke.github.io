@@ -708,19 +708,26 @@
   }
   .note:first-child .note__title { letter-spacing: 0; }
 
+  /* Figma draws this one at 62.6 wide, two and a half times the 24.5 arrow
+     every button and footer link on the site uses, which made it the only
+     arrow speaking at that volume. 40 is the size the narrow layout already
+     gave it, and it still reads as a big directional mark at the end of a
+     740px row without shouting over 16px text. The box is the glyph's
+     footprint the other way round, since a rotated element keeps the space it
+     had before the rotation. */
   .note__arrow {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 62.627px;
-    height: 30.636px;
+    width: 40px;
+    height: 19.57px;
     flex-shrink: 0;
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .note__arrow img {
     display: block;
-    width: 30.636px;
-    height: 62.627px;
+    width: 19.57px;
+    height: 40px;
     transform: rotate(-90deg);
   }
   .note:hover .note__arrow { transform: translateX(8px); }
@@ -2104,8 +2111,6 @@
     .notes__media { flex: 0 0 auto; width: 100%; }
     .notes__body { flex: 0 0 auto; width: 100%; gap: 40px; }
     .note__title { font-size: 18px; }
-    .note__arrow { width: 40px; height: 19.57px; }
-    .note__arrow img { width: 19.57px; height: 40px; }
 
     .about { gap: 48px; padding: 40px var(--gutter) 96px; }
     .about-hero { gap: 32px; }
