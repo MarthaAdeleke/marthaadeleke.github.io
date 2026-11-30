@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Procure: From Supplier Discovery to Integrated Sourcing — Martha Adeleke</title>
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=b6f45d72">
+<link rel="stylesheet" href="assets/styles.css?v=e5a3d59c">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -49,7 +49,7 @@
       <section class="case-section case-intro" id="overview">
         <div class="case-intro__head">
           <h1 class="case-title">Procure: From Supplier Discovery to Integrated Sourcing</h1>
-          <p class="case-intro__text">Heroshe was expanding beyond shipping into sourcing and procurement. I worked on the evolution of Procure from a standalone supplier database into an integrated experience where customers could discover suppliers, request assisted buying, and track fulfillment in one place.</p>
+          <p class="case-intro__text">Procure is Heroshe’s supplier sourcing product. I worked on both versions: a standalone supplier database (Procure 1.0), then its move into the Heroshe platform as supplier discovery, assisted buying and an internal fulfilment tool (Procure 2.0).</p>
         </div>
 
         <div class="case-intro__media">
@@ -64,7 +64,7 @@
             </div>
             <div class="case-meta__group">
               <dt>Timeline</dt>
-              <dd>2024</dd>
+              <dd>2024 – 2025</dd>
             </div>
             <div class="case-meta__group">
               <dt>Team</dt>
@@ -96,93 +96,83 @@
 
       <section class="case-section" id="context">
         <h2 class="case-h2">Context</h2>
-        <div class="case-prose">
-          <p>Heroshe originally helped customers ship items internationally, but many customers needed support earlier in the buying journey. Before they could ship, they had to find reliable suppliers, compare options, verify credibility, and complete purchase requests.</p>
-          <p>This process was often fragmented and manual. Customers searched across scattered platforms and still depended heavily on internal support to make decisions or complete purchases. For the team, this created delays, repeated follow-ups, and operational pressure.</p>
-          <p>Procure 1.0 was introduced as a standalone supplier database to reduce this friction. It allowed businesses to search for suppliers by industry, location, and product type, helping them find relevant options faster and with less uncertainty.</p>
+        <div class="case-stack">
+          <div class="case-prose">
+            <p>Heroshe helped customers ship goods internationally, but many needed help earlier, when they were looking for a supplier. They searched across scattered platforms, compared inconsistent information and checked credibility by hand. Many then relied on Heroshe’s team to finish the purchase.</p>
+            <p>Procure 1.0 was our answer: a standalone supplier database. Working from the product requirements, the team designed:</p>
+          </div>
+
+          <ul class="case-list">
+            <li>supplier search with filters for industry, location and product type</li>
+            <li>supplier pages with contact details, product offerings and bookmarks</li>
+            <li>five free search credits, then paid credits or a subscription</li>
+            <li>a request-a-quote form for customers who wanted sourcing help, with quote approval, payment and quote history</li>
+          </ul>
+
+          <figure class="case-plate" data-reveal="rise">
+            <span class="case-screen case-screen--journey"><img loading="lazy" decoding="async" src="assets/procure-journey.png" alt="User journey map for the supplier database app"></span>
+          </figure>
+
+          <p class="case-lead">We set out to cut supplier search time by 80%. Procure 1.0 cut it by 52%.</p>
         </div>
       </section>
 
       <section class="case-section" id="challenge">
         <h2 class="case-h2">The Challenge</h2>
         <div class="case-stack">
-          <p class="case-lead">Procure 1.0 improved supplier discovery, but it also revealed a larger product opportunity. Users were not only trying to find suppliers; they needed confidence, support, and a way to complete sourcing requests without moving between disconnected tools.</p>
+          <p class="case-lead">Procure 1.0 made suppliers easier to find, but the rest of the journey was still hard.</p>
 
-          <figure class="case-plate" data-reveal="rise">
-            <span class="case-screen case-screen--journey"><img loading="lazy" decoding="async" src="assets/procure-journey.png" alt="User journey map for the supplier database app"></span>
-          </figure>
-
-          <div class="case-points">
-            <p><b>Customer Friction:</b> users had to move between supplier discovery, assisted sourcing, and shipping.</p>
-            <p><b>Operational Friction:</b> assisted sourcing depended heavily on manual internal coordination.</p>
-            <p><b>Business Opportunity:</b> agent-assisted sourcing could create a new revenue stream through commission-based fulfillment.</p>
-          </div>
+          <ul class="case-list">
+            <li><b>Customers switched platforms.</b> They found suppliers in Procure, then went to Heroshe to ship.</li>
+            <li><b>Assisted sourcing was slow.</b> Requests depended on manual internal coordination and took 7–10 days, against an expected 3–5.</li>
+            <li><b>There was a business opportunity.</b> Vetted agents buying on customers’ behalf could earn Heroshe a commission.</li>
+          </ul>
         </div>
       </section>
 
       <section class="case-section" id="the-shift">
         <h2 class="case-h2">The Shift</h2>
-        <p class="case-lead">From a standalone supplier database to a connected sourcing and fulfillment workflow.</p>
+        <p class="case-lead">Procure 2.0 moved sourcing out of a separate app and into the Heroshe platform.</p>
 
         <div class="case-table">
-          <div class="case-table__col">
-            <div class="case-table__head">Procure 1.0</div>
-            <div class="case-table__cell">Standalone supplier database</div>
-            <div class="case-table__cell">Supplier search and quote request</div>
-            <div class="case-table__cell">Manual assisted sourcing</div>
-            <div class="case-table__cell">Users moved between platforms</div>
-            <div class="case-table__cell">Focused on discovery</div>
-          </div>
-          <div class="case-table__col">
-            <div class="case-table__head">Procure 2.0</div>
-            <div class="case-table__cell">Integrated sourcing feature inside existing ecosystem</div>
-            <div class="case-table__cell">Store List + Buy for Me + fulfillment tracking</div>
-            <div class="case-table__cell">Structured agent fulfillment workflow</div>
-            <div class="case-table__cell">Users could discover, request, track, and fulfill in one place</div>
-            <div class="case-table__cell">Expanded into sourcing and fulfillment</div>
-          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Aspect</span></th>
+                <th scope="col">Procure 1.0</th>
+                <th scope="col">Procure 2.0</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Where it lived</th><td>A separate web app</td><td>Inside the Heroshe platform</td></tr>
+              <tr><th scope="row">Finding suppliers</th><td>Search with filters, paid by credits</td><td>Store List</td></tr>
+              <tr><th scope="row">Sourcing help</th><td>Request a quote, handled manually by the team</td><td>Buy for Me, handled by agents</td></tr>
+              <tr><th scope="row">Internal work</th><td>Manual coordination</td><td>Agent Fulfillment System</td></tr>
+              <tr><th scope="row">Shipping</th><td>On Heroshe, a separate product</td><td>In the same place as sourcing</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
       <section class="case-section" id="my-role">
         <h2 class="case-h2">My Role</h2>
-        <p class="case-lead">I worked as part of the design team, translating the product direction into customer-facing and internal workflows across Store List, Buy for Me, and Agent Fulfillment.</p>
-
-        <div class="case-cards" data-stagger>
-          <div class="case-card" data-reveal="rise">
-            <p class="case-card__title">Mapped product flows</p>
-            <p>Defined how customers would move from supplier discovery to assisted sourcing and fulfillment.</p>
-          </div>
-          <div class="case-card" data-reveal="rise">
-            <p class="case-card__title">Designed key interfaces</p>
-            <p>Created screens for supplier browsing, request submission, request tracking, and internal fulfillment management.</p>
-          </div>
-          <div class="case-card" data-reveal="rise">
-            <p class="case-card__title">Collaborated cross-functionally</p>
-            <p>Worked with product, design, engineering, operations, and leadership to align the experience with business and operational needs.</p>
-          </div>
+        <div class="case-prose">
+          <p>I was one of the designers, working with Peace Adejoh (Design Lead) and, on 2.0, Deborah Ologundudu, under Nana Afua Ntiriwaa (Head of Product).</p>
+          <p><b>Procure 1.0:</b> I worked from the product requirements with stakeholders, mapped the user journeys for self-service and assisted sourcing, and designed features from sign-up to quote history.</p>
+          <p><b>Procure 2.0:</b> with the design team, I worked on the Store List, Buy for Me, and the agent dashboard. I also took part in the workshops with product and leadership that shaped the new structure.</p>
         </div>
       </section>
 
       <section class="case-section" id="decisions">
-        <h2 class="case-h2">Discovery and product decisions</h2>
+        <h2 class="case-h2">Product decisions</h2>
         <div class="case-stack">
-          <p class="case-lead">Through user feedback, internal analysis, and product workshops, we identified that the product needed to support two types of users: customers who wanted to search independently and customers who needed hands-on sourcing support.</p>
+          <p class="case-lead">User feedback, internal analysis and workshops with the product team and leadership showed two kinds of customers: those who wanted to search on their own, and those who wanted someone to source for them. Three decisions followed.</p>
 
-          <div class="case-decisions">
-            <div class="case-decision">
-              <p class="case-decision__title">Decision 1: Integrate supplier discovery into the existing Heroshe ecosystem</p>
-              <p>This reduced platform switching and allowed sourcing and shipping to sit within one journey.</p>
-            </div>
-            <div class="case-decision">
-              <p class="case-decision__title">Decision 2: Separate self-serve discovery from assisted sourcing</p>
-              <p>Not every user needed an agent, so Store List served users who wanted to browse while Buy for Me supported users who needed help purchasing.</p>
-            </div>
-            <div class="case-decision">
-              <p class="case-decision__title">Decision 3: Design the internal agent workflow, not just the customer-facing flow</p>
-              <p>The customer experience depended on how quickly agents could receive, assign, process, and update sourcing requests.</p>
-            </div>
-          </div>
+          <ol class="case-list case-list--num">
+            <li><b>Bring supplier discovery into Heroshe:</b> Customers could find suppliers and ship in one place instead of switching platforms.</li>
+            <li><b>Separate searching from assisted buying:</b> Store List served people who wanted to browse; Buy for Me served people who wanted help.</li>
+            <li><b>Design the internal tool, not only the customer screens:</b> Assisted sourcing was slow because of manual coordination, so agents needed a clear way to pick up, track and update requests.</li>
+          </ol>
         </div>
       </section>
 
@@ -191,8 +181,7 @@
 
         <div class="case-solutions">
           <div class="case-solution">
-            <p class="case-solution__title">Store List</p>
-            <p class="case-solution__text">Store List brought supplier discovery into the Heroshe platform. Users could search, compare, and review suppliers without treating sourcing as a separate activity from shipping.</p>
+            <p class="case-solution__text"><b>Store List:</b> A searchable directory of suppliers and stores inside Heroshe, so customers can find suppliers where they already ship.</p>
             <figure class="case-plate" data-reveal="rise">
               <div class="case-screens case-screens--storelist">
                 <span><img loading="lazy" decoding="async" src="assets/procure-storelist-web.png" alt="Store List supplier browsing on desktop"></span>
@@ -202,8 +191,7 @@
           </div>
 
           <div class="case-solution">
-            <p class="case-solution__title">Buy for Me</p>
-            <p class="case-solution__text">Buy for Me supported users who wanted hands-on sourcing help. Instead of sending scattered requests through informal channels, customers could submit product details, view their requests, and track progress from one place.</p>
+            <p class="case-solution__text"><b>Buy for Me:</b> Customers who want help describe what they need, then follow each request from a single dashboard, with a notification at every stage instead of chasing updates.</p>
             <div class="case-solution__stack">
               <figure class="case-plate" data-reveal="rise">
                 <div class="case-screens case-screens--buyforme">
@@ -221,8 +209,7 @@
           </div>
 
           <div class="case-solution">
-            <p class="case-solution__title">Agent Fulfillment System</p>
-            <p class="case-solution__text">The agent fulfillment system helped internal teams manage sourcing requests more clearly. Agents could view requests, self-assign orders, update progress, and reduce delays caused by manual coordination.</p>
+            <p class="case-solution__text"><b>Agent Fulfillment System:</b> Agents see incoming requests, assign them to themselves and update progress, so requests no longer wait on manual hand-offs.</p>
             <figure class="case-plate" data-reveal="rise">
               <div class="case-screens case-screens--agent">
                 <span><img loading="lazy" decoding="async" src="assets/procure-agent-web.png" alt="Agent fulfillment dashboard on desktop"></span>
@@ -235,30 +222,25 @@
 
       <section class="case-section" id="impact">
         <h2 class="case-h2">Impact</h2>
-        <p class="case-lead case-lead--tight">Procure 2.0 helped turn supplier discovery from a standalone search tool into a more complete sourcing and fulfillment experience.</p>
 
-        <div class="case-impact" data-stagger>
-          <div class="case-impact__card" data-reveal="rise">
-            <span class="case-impact__icon"><img loading="lazy" decoding="async" src="assets/icon-clock-check.svg" alt="" width="24" height="24"></span>
-            <p class="case-impact__figure">52% faster sourcing</p>
-            <p>Reduced the time customers spent searching across scattered supplier platforms.</p>
-          </div>
-          <div class="case-impact__card" data-reveal="rise">
-            <span class="case-impact__icon"><img loading="lazy" decoding="async" src="assets/icon-calendar-check.svg" alt="" width="24" height="24"></span>
-            <p class="case-impact__figure">3–5 day processing time</p>
-            <p>Improved assisted sourcing turnaround from 7–10 days.</p>
-          </div>
-          <div class="case-impact__card" data-reveal="rise">
-            <span class="case-impact__icon"><img loading="lazy" decoding="async" src="assets/icon-trend-up.svg" alt="" width="24" height="24"></span>
-            <p class="case-impact__figure">25% increase in order volume</p>
-            <p>Supported more sourcing requests through a clearer fulfillment workflow.</p>
-          </div>
-          <div class="case-impact__card" data-reveal="rise">
-            <span class="case-impact__icon"><img loading="lazy" decoding="async" src="assets/icon-arrow-refresh.svg" alt="" width="24" height="24"></span>
-            <p class="case-impact__figure">1 connected sourcing flow</p>
-            <p>Customers could discover suppliers, request assistance, and track progress in one place.</p>
-          </div>
+        <div class="case-table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Result</th>
+                <th scope="col">Version</th>
+                <th scope="col">What changed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">52% less sourcing time</th><td>Procure 1.0</td><td>Customers searched one database instead of many platforms</td></tr>
+              <tr><th scope="row">7–10 days → 3–5 days</th><td>Procure 2.0</td><td>Assisted sourcing turnaround, after agents got the fulfilment system</td></tr>
+              <tr><th scope="row">25% more orders</th><td>Procure 2.0</td><td>More sourcing requests completed through the new workflow</td></tr>
+            </tbody>
+          </table>
         </div>
+
+        <p class="case-source">The 52% comes from Heroshe’s internal product and operations data. The turnaround times are the operations team’s estimates. The 25% compares order volume in the quarter after Procure 2.0 launched with the quarter before.</p>
       </section>
 
       <section class="case-section" id="reflection">
@@ -266,9 +248,9 @@
         <figure class="case-plate" data-reveal="rise">
           <span class="case-screen"><img loading="lazy" decoding="async" src="assets/procure-review.png" alt="Procure review diagram: from supplier discovery to order fulfillment"></span>
         </figure>
-        <div class="case-reflection">
-          <p>This project strengthened how I think about product ecosystems. The design challenge was not only to help customers find suppliers faster, but to connect discovery, assisted buying, internal operations, and fulfillment into one workflow.</p>
-          <p><b>The biggest lesson:</b> in sourcing products, the internal workflow is part of the customer experience. If agents cannot process requests clearly, the customer experience eventually breaks.</p>
+        <div class="case-reflection case-prose case-prose--spaced">
+          <p><b>The biggest lesson:</b> in sourcing, the internal workflow is part of the customer experience. Customers felt the 7–10 day wait, but it came from how requests moved between people inside Heroshe. Fixing it took a tool for agents, not just better customer screens.</p>
+          <p>Users also asked for more ways to judge suppliers, such as customer ratings and certifications. That would be my next step for Store List.</p>
         </div>
       </section>
     </div>

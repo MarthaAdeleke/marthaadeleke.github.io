@@ -1311,11 +1311,14 @@
   .case-meta__group dd { width: 100%; margin: 0; font-weight: 400; }
 
   /* --- Comparison table --- */
-  /* Figma lets the table hug its content (929px of a 960px column) rather than
-     stretch, so the columns size to their widest cell. */
+  /* Real table markup, because both of these are matrices: the row only stays
+     a row when a cell wraps if the browser is doing the aligning. Figma lets
+     the table hug its content rather than stretch, so columns size to their
+     widest cell, with a floor of 248 (a 200px header label inside 24px of
+     padding) so a column of short answers does not collapse onto its text.
+     The border and the 8px radius sit on the wrapper, since a radius on the
+     table itself is dropped once its borders collapse. */
   .case-table {
-    display: flex;
-    align-items: stretch;
     width: fit-content;
     max-width: 100%;
     border: 1px solid rgba(14, 14, 12, 0.3);
@@ -1323,31 +1326,62 @@
     overflow: hidden;
     background: var(--paper);
   }
-  .case-table__col {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-width: 0;
-  }
-  .case-table__col:first-child { width: 400px; flex-shrink: 0; }
-  .case-table__head,
-  .case-table__cell {
-    display: flex;
-    align-items: center;
+  .case-table table {
     width: 100%;
-    padding: 12px 24px 11px;
-    border-bottom: 1px solid rgba(14, 14, 12, 0.3);
-    font-size: 16px;
-    line-height: 1.6;
-    white-space: nowrap;
+    border-collapse: collapse;
   }
-  .case-table__head {
+  .case-table th,
+  .case-table td {
+    padding: 12px 24px;
+    border-bottom: 1px solid rgba(14, 14, 12, 0.3);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: left;
+    vertical-align: middle;
+  }
+  .case-table thead th {
     height: 44px;
     background: #0f4d2e;
     color: var(--paper);
     font-weight: 700;
   }
-  .case-table__cell { font-weight: 400; }
+  .case-table tbody tr:last-child th,
+  .case-table tbody tr:last-child td { border-bottom: 0; }
+
+  /* The 248 floor is a number from a 1040px column. This study's column is the
+     viewport less 400 for the contents rail and gutters, so three floored
+     columns (744) only fit from about 1146 up; below that the floor would
+     push the last column under the wrapper's clipped edge. Above it the table
+     matches Figma to the pixel; below it the columns simply size to their text. */
+  @media (min-width: 1150px) {
+    .case-table th,
+    .case-table td { min-width: 248px; }
+  }
+
+  /* Reachable by a screen reader, absent on screen: the corner cell of a
+     comparison matrix is blank by convention but still heads its column. */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* A provenance line under a table: it qualifies the numbers rather than
+     stating them, so it is set quieter than the prose around it. */
+  .case-source {
+    width: 100%;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(14, 14, 12, 0.7);
+  }
 
   /* --- Bordered note cards --- */
 
@@ -1410,12 +1444,6 @@
     gap: 16px;
     width: 100%;
   }
-  .case-solution__title {
-    width: 100%;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.5;
-  }
   .case-solution__text {
     width: 100%;
     font-size: 16px;
@@ -1429,35 +1457,6 @@
     gap: 40px;
     width: 100%;
   }
-
-  /* --- Impact grid --- */
-  /* 472px cards pair up to fill Figma's 960 column; here they share the row. */
-  .case-impact {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    align-content: flex-start;
-    gap: 16px;
-    width: 100%;
-  }
-  .case-impact__card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    flex: 1 1 calc(50% - 8px);
-    min-width: 0;
-    gap: 8px;
-    height: 208px;
-    padding: 23px;
-    border: 1px solid rgba(14, 14, 12, 0.3);
-    border-radius: 8px;
-    font-size: 16px;
-    line-height: 1.6;
-  }
-  .case-impact__icon { flex-shrink: 0; width: 24px; height: 24px; }
-  .case-impact__icon img { display: block; width: 100%; height: 100%; }
-  .case-impact__figure { font-weight: 700; white-space: nowrap; }
-  .case-impact__card p { width: 100%; font-weight: 400; }
 
   /* --- Reflection --- */
 
@@ -2136,9 +2135,6 @@
     .case-h2 { font-size: 28px; }
     .case-intro__head { width: 100%; }
     .case-meta { flex-wrap: wrap; gap: 24px 32px; }
-    .case-table { flex-direction: column; }
-    .case-table__head, .case-table__cell { height: auto; }
-    .case-impact__card { width: 100%; height: auto; }
     .case-solutions { gap: 40px; }
     /* Same reasoning as the phone rows below: these comparisons are composed at
        fixed pixel sizes, so let them scroll rather than crush. */
@@ -2186,10 +2182,8 @@
     .case-title { font-size: 32px; }
     .case-h2 { font-size: 28px; }
     .case-meta { flex-wrap: wrap; gap: 24px 32px; }
-    .case-table { flex-direction: column; width: 100%; }
-    .case-table__col:first-child { width: 100%; }
-    .case-table__head, .case-table__cell { height: auto; white-space: normal; }
-    .case-impact__card { flex: 1 1 100%; height: auto; }
+    .case-table { width: 100%; }
+    .case-table th, .case-table td { padding: 12px 16px; font-size: 16px; }
     .case-solutions { gap: 40px; }
 
     /* The bands compose a desktop shot beside a phone shot at fixed pixel sizes
@@ -2245,16 +2239,6 @@
       font-size: min(240px, calc((100vw - 2 * var(--gutter) - 40px) / 4.19));
     }
 
-    /* The impact pair is drawn 2-up and above 900 there is room for it, which
-       beats two capped boxes stacked. Height follows the text at this width.
-       Narrower than that it stays stacked, as a half column would be unreadable. */
-    @media (min-width: 901px) {
-      .case-impact__card {
-        flex: 1 1 calc(50% - 8px);
-        height: auto;
-        min-height: 208px;
-      }
-    }
   }
 
   @media (max-width: 700px) {
