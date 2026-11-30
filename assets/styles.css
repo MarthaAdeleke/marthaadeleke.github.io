@@ -509,31 +509,36 @@
   .quotes {
     display: flex;
     align-items: flex-start;
-    width: 1248px;
+    width: 1311.759px;
     max-width: 100%;
   }
 
-  /* Each 400x262 card is tilted 4deg, so its slot is the rotated bounding box:
-     400*cos4 + 262*sin4 = 417.302 wide, 400*sin4 + 262*cos4 = 289.264 tall. */
+  /* Each 420x262 card is tilted 4deg, so its slot is the rotated bounding box:
+     420*cos4 + 262*sin4 = 437.253 wide, 420*sin4 + 262*cos4 = 290.66 tall. */
   .quote-slot {
     display: flex;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 417.302px;
-    height: 289.264px;
+    width: 437.253px;
+    height: 290.66px;
   }
 
   /* Figma draws the card at a flat 400x262, but the longest testimonial needs
-     286 to set, and a fixed height with overflow:hidden simply swallowed its
-     last line. The card holds 262 as a floor and grows for the text it has;
-     the slot's 289 still contains it, so the row does not move. */
+     286 to set at that width, and a fixed height with overflow:hidden simply
+     swallowed its last line. Letting it grow instead left it standing a line -
+     24px - taller than the two beside it.
+
+     20px of extra width settles it: at 404 the long quote folds back to five
+     lines and 262 becomes the height of all three, the floor holding the two
+     that now set in four. The card keeps 262 as a floor and may still grow,
+     which is what the narrower range below relies on. */
   .quote {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-    width: 400px;
+    width: 420px;
     min-height: 262px;
     margin: 0;
     padding: 32px 24px;
@@ -1860,7 +1865,7 @@
       width: auto;
       min-width: 0;
       height: auto;
-      min-height: 289.264px;
+      min-height: 290.66px;
     }
     .quote {
       width: 100%;
