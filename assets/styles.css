@@ -1860,10 +1860,15 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* The card row is 1252px of slots that refuse to shrink, so in a column
-       narrower than the reference the section's overflow:hidden was quietly
-       cropping the third card. The slots share the column instead, and a
-       narrower card is allowed to grow taller rather than lose its last line. */
+  }
+
+  /* The card row is 1252px of slots that refuse to shrink, so in a column
+     narrower than the reference the section's overflow:hidden was quietly
+     cropping the third card. The slots share the column instead, and a
+     narrower card is allowed to grow taller rather than lose its last line.
+     The tilted row is the shape this section is recognised by, so it is kept
+     down to 900, where a card still measures about 270 across. */
+  @media (min-width: 901px) and (max-width: 1439px) {
     .quote-slot {
       flex: 1 1 0;
       width: auto;
@@ -2053,18 +2058,23 @@
     .work__media { order: -1; flex: 1 1 100%; }
 
     .testimonials { gap: 40px; padding: 96px var(--gutter); }
-    /* Left like SELECTED WORKS and FIELD NOTES once the cards stack. */
+    /* Left like SELECTED WORKS and FIELD NOTES once the section leaves the
+       reference canvas. */
     .testimonials__title { width: 100%; text-align: left; }
-    /* Cards are a fixed 400px wide by design; stack and let them fill instead. */
-    .quotes { flex-direction: column; align-items: center; width: 100%; gap: 32px; }
-    .quote-slot { width: 100%; height: auto; }
-    .quote { width: 100%; max-width: 400px; height: auto; min-height: 262px; transform: none; }
-    .quote-slot:nth-child(1) .quote,
-    .quote-slot:nth-child(2) .quote,
-    .quote-slot:nth-child(3) .quote { transform: none; }
-    .quote-slot:nth-child(1) .avatar,
-    .quote-slot:nth-child(2) .avatar,
-    .quote-slot:nth-child(3) .avatar { transform: none; }
+    /* Cards are a fixed 400px wide by design. Above 900 three of them still
+       share the row, narrowed; below it there is no width left to share, so
+       they stack and fill instead. */
+    @media (max-width: 900px) {
+      .quotes { flex-direction: column; align-items: center; width: 100%; gap: 32px; }
+      .quote-slot { width: 100%; height: auto; }
+      .quote { width: 100%; max-width: 400px; height: auto; min-height: 262px; transform: none; }
+      .quote-slot:nth-child(1) .quote,
+      .quote-slot:nth-child(2) .quote,
+      .quote-slot:nth-child(3) .quote { transform: none; }
+      .quote-slot:nth-child(1) .avatar,
+      .quote-slot:nth-child(2) .avatar,
+      .quote-slot:nth-child(3) .avatar { transform: none; }
+    }
     .quote__avatar { width: 48px; height: 48px; }
 
     .notes { flex-direction: column; gap: 40px; padding: 96px var(--gutter); }
