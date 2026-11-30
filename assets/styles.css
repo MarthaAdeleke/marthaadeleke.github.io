@@ -259,14 +259,10 @@
     z-index: 101;
   }
 
-  /* The frame ranges this left under the M of MARTHA and sets it in accent -
-     the one line of colour in the hero. It used to centre against the wordmark
-     that scrolls in behind it; it now starts on the gutter line like the
-     headline above it, which is what narrow already did. */
   .tagline {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     width: 100%;
     padding: 0 8px;
   }
@@ -274,14 +270,13 @@
     font-weight: 500;
     text-transform: uppercase;
     white-space: nowrap;
-    color: var(--accent);
   }
 
   .content {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 58px;
+    gap: 48px;
     width: 100%;
     max-width: 1238px;
   }
@@ -309,19 +304,18 @@
     gap: 8px;
     width: 100%;
   }
+  .stats p { white-space: nowrap; }
   .stats b { font-weight: 700; }
 
   .feature--right { align-items: center; justify-content: flex-end; }
   .feature--right p { flex: 1 0 0; min-width: 0; font-weight: 400; }
-  /* The frame breaks after the opening sentence and sets it a weight up, so the
-     span of work reads first and the sentence about the work follows it. */
-  .feature--right strong { display: block; font-weight: 600; }
+  .feature--right strong { font-weight: 400; }
 
   .media {
     position: relative;
-    flex: 0 1 462px;
+    flex: 0 1 352px;
     margin: 0;
-    aspect-ratio: 462 / 250;
+    aspect-ratio: 352 / 232;
     border-radius: 12px;
     overflow: hidden;
     background: var(--paper);
@@ -2042,6 +2036,7 @@
     .content { flex-direction: column; align-items: flex-start; gap: 32px; }
     .feature { flex: 0 0 auto; width: 100%; }
     .feature__label { max-width: none; }
+    .stats p { white-space: normal; }
     .media { order: -1; flex: 0 0 auto; width: 100%; }
 
     /* Kaneda Gothic sets MARTHA at 2.013em and ADELEKE at 2.035em, so the pair is
