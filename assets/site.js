@@ -281,19 +281,45 @@
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  // Above the stacked tier the wordmark is out of the bar's flow, so the links
+  // keep the head of the bar until it actually arrives - and wherever it is
+  // already there, they have to stand aside or it prints on top of the first
+  // one. In the bar's flow - the phone - they are not in its way.
+  function shiftFor() {
+    if (!menu || getComputedStyle(brand).position !== "absolute") return 0;
+    return brand.getBoundingClientRect().width +
+      (parseFloat(getComputedStyle(navbar).columnGap) || 24);
+  }
+
+  // The mark in its final place, with the room for it already made.
+  function park() {
+    brand.style.opacity = "1";
+    if (!menu) return;
+    var shift = shiftFor();
+    menu.style.transform = shift ? "translateX(" + shift + "px)" : "";
+  }
+
   // Only the homepage has a hero lockup to hand over. Everywhere else the
   // wordmark is the page's own, and the stylesheet starts it hidden for the
-  // handoff - so it has to be shown here or it would never appear.
+  // handoff - so it has to be shown here or it would never appear. Its width
+  // settles with the display face and again at every bar width, so the room
+  // beside it is measured on both.
   if (!headline) {
-    brand.style.opacity = "1";
+    park();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(park);
+    var parkTimer;
+    addEventListener("resize", function () {
+      clearTimeout(parkTimer);
+      parkTimer = setTimeout(park, 150);
+    });
     return;
   }
 
   // Nothing moves for a reader who asked for less motion: the wordmark is
-  // simply there, and the hero name stays where the layout puts it.
+  // simply there - in the space the links make for it - and the hero name
+  // stays where the layout puts it.
   function settle() {
-    brand.style.opacity = "1";
-    if (menu) menu.style.transform = "";
+    park();
     headline.style.transform = "";
     headline.style.opacity = "";
     [].forEach.call(headline.children, function (w) { w.style.opacity = ""; });
@@ -309,19 +335,24 @@
     // Match the wordmark against one line of the lockup, not the whole block:
     // stacked on a phone it is two lines deep and would scale to half the size.
     var lineH = stacked ? h.height / headline.children.length : h.height;
+    // Both marks are set in the display face, so the landing is exact when the
+    // lockup ends at the wordmark's own type size. Scaling line box to line box
+    // instead would overshoot by the ratio of their line heights - the hero is
+    // set tight, the bar at the body's 1.6 - and leave the name arriving half
+    // again too large.
+    var scale = parseFloat(getComputedStyle(brand).fontSize)
+      / parseFloat(getComputedStyle(headline).fontSize);
     geo = {
       stacked: stacked,
       docTop: h.top + window.scrollY,
       left: h.left,
       targetLeft: b.left,
-      targetTop: b.top,
-      scale: lineH ? b.height / lineH : 1,
-      // Out of flow, the wordmark would land on top of the links, so they move
-      // aside by its width as it arrives. In the bar's flow - the phone - they
-      // are not in its way and nothing shifts.
-      shift: getComputedStyle(brand).position === "absolute"
-        ? b.width + (parseFloat(getComputedStyle(navbar).columnGap) || 24)
-        : 0,
+      // Line boxes centre their glyphs, so the two sit on the same baseline
+      // when their boxes share a centre - not when their tops meet.
+      targetTop: b.top + (b.height - lineH * scale) / 2,
+      scale: scale,
+      // The links move aside by exactly the room the wordmark needs.
+      shift: shiftFor(),
       // The handoff completes just as the lockup would have left the viewport.
       distance: Math.max(160, h.top + window.scrollY + h.height - navbar.getBoundingClientRect().height)
     };
