@@ -95,7 +95,11 @@
        caps meet theirs and it reads as the wordmark again. */
     font-size: 20px;
     font-weight: 700;
-    letter-spacing: 0;
+    /* Condensed caps at nav size close up on each other. A hair of tracking
+       opens the counters without loosening the mark into a different one; the
+       hero stays at zero, where its size makes the spacing already right, and
+       the handoff lands on this width rather than on this type size. */
+    letter-spacing: 0.02em;
     text-transform: uppercase;
     white-space: nowrap;
   }

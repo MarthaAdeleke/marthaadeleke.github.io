@@ -336,6 +336,22 @@
 
   var geo = null;
 
+  // What the lockup has to end up as wide as. Stacked on a phone it is the
+  // first line that carries the landing, so it meets the mark's first word -
+  // measured on the mark itself, since the mark is tracked and the hero is not.
+  function markWidth(stacked) {
+    var full = brand.getBoundingClientRect().width;
+    if (!stacked) return full;
+    var node = brand.firstChild;
+    if (!node || node.nodeType !== 3 || !document.createRange) return full;
+    var space = node.data.indexOf(" ");
+    if (space < 1) return full;
+    var r = document.createRange();
+    r.setStart(node, 0);
+    r.setEnd(node, space);
+    return r.getBoundingClientRect().width || full;
+  }
+
   function measure() {
     headline.style.transform = "none";
     var h = headline.getBoundingClientRect();
@@ -344,13 +360,13 @@
     // Match the wordmark against one line of the lockup, not the whole block:
     // stacked on a phone it is two lines deep and would scale to half the size.
     var lineH = stacked ? h.height / headline.children.length : h.height;
-    // Both marks are set in the display face, so the landing is exact when the
-    // lockup ends at the wordmark's own type size. Scaling line box to line box
-    // instead would overshoot by the ratio of their line heights - the hero is
-    // set tight, the bar at the body's 1.6 - and leave the name arriving half
-    // again too large.
-    var scale = parseFloat(getComputedStyle(brand).fontSize)
-      / parseFloat(getComputedStyle(headline).fontSize);
+    var lineW = stacked ? headline.children[0].getBoundingClientRect().width : h.width;
+    // The two are the same face but not the same spacing - the mark is tracked
+    // for its size - so the landing is judged on the width the reader sees.
+    // Matching type size instead would leave the mark a few pixels longer than
+    // the name that just became it, which is the one difference the eye catches
+    // while the two are crossfading on the same left edge.
+    var scale = lineW ? markWidth(stacked) / lineW : 1;
     geo = {
       stacked: stacked,
       docTop: h.top + window.scrollY,
@@ -382,10 +398,21 @@
     // bar, with the page sliding up behind it.
     var top = geo.docTop + (geo.targetTop - geo.docTop) * p;
     var dy = top - (geo.docTop - window.scrollY);
-    var s = 1 + (geo.scale - 1) * p;
+    // Geometric, not linear: the name ends a sixteenth of the size it starts,
+    // and interpolating that straight spends most of the scroll on a change too
+    // small to see, then does the visible half in the last few pixels. A power
+    // curve gives every pixel of scroll the same proportion of the shrink, so
+    // the movement reads as one even thing.
+    var s = Math.pow(geo.scale, p);
 
     headline.style.transform = "translate(" + dx + "px, " + dy + "px) scale(" + s + ")";
-    headline.style.opacity = String(1 - between(p, 0.72, 0.97));
+    // On that curve equal stretches of scroll are equal ratios of size, so a
+    // crossfade placed here is really placed in size: the name begins to go
+    // when it is half again the mark, and the mark arrives when it is a third
+    // over. Both end together, at the point where they are the same object -
+    // which is what makes it a morph rather than a dissolve between two things
+    // of different sizes.
+    headline.style.opacity = String(1 - between(p, 0.93, 1));
 
     // The links clear the space first, then the wordmark appears in it. Run on
     // one curve the two cross over and the mark fades in on top of the first
@@ -395,7 +422,7 @@
     if (menu && geo.shift) {
       menu.style.transform = "translateX(" + (geo.shift * between(p, 0.60, 0.86)) + "px)";
     }
-    brand.style.opacity = String(between(p, 0.86, 0.98));
+    brand.style.opacity = String(between(p, 0.94, 1));
 
     // Two lines cannot become one by transform alone, so on a phone the second
     // line leaves early and the first carries the movement.
