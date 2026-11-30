@@ -963,6 +963,14 @@
     border-bottom: 1px solid rgba(14, 14, 12, 0.3);
   }
 
+  /* The opening section carries no label, so space-between has nothing to push
+     the column against. It centres instead: 268 to 1172 at 1440, where every
+     other block on the page hangs off the rail at 1400. Leaving that rail is
+     the point - it reads as the page's opening statement rather than as the
+     first of the labelled rows under it. Narrow is unaffected, where the column
+     is the full width and there is no room to centre in. */
+  .about-section--open { justify-content: center; }
+
   .about-section__label {
     flex-shrink: 0;
     font-size: 20px;
