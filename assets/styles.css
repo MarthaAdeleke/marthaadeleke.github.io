@@ -1860,12 +1860,22 @@
      narrower card is allowed to grow taller rather than lose its last line.
      Below 1100 the row gives way to the staggered column instead. */
   @media (min-width: 1100px) and (max-width: 1439px) {
+    /* The cards already fill the row here, so there is no width left to fold
+       the longest quote back with - it just sets taller. The row stretches the
+       slots to the deepest of them instead and each card fills its own, so the
+       three end level on the quote that needs the most room rather than on the
+       one that needs the least. The space lands under the shorter two.
+
+       Only in here: at 1440 and up the slot is a fixed 290.66, and stretching
+       against that would pull the cards off 262 to meet it. */
+    .quotes { align-items: stretch; }
     .quote-slot {
       flex: 1 1 0;
       width: auto;
       min-width: 0;
       height: auto;
       min-height: 290.66px;
+      align-items: stretch;
     }
     .quote {
       width: 100%;
