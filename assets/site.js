@@ -276,6 +276,7 @@
   var headline = document.querySelector(".headline");
   var navbar = document.querySelector(".navbar");
   var brand = navbar && navbar.querySelector(".nav-brand");
+  var menu = navbar && navbar.querySelector(".nav-menu");
   if (!brand) return;
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -292,6 +293,7 @@
   // simply there, and the hero name stays where the layout puts it.
   function settle() {
     brand.style.opacity = "1";
+    if (menu) menu.style.transform = "";
     headline.style.transform = "";
     headline.style.opacity = "";
     [].forEach.call(headline.children, function (w) { w.style.opacity = ""; });
@@ -314,6 +316,12 @@
       targetLeft: b.left,
       targetTop: b.top,
       scale: lineH ? b.height / lineH : 1,
+      // Out of flow, the wordmark would land on top of the links, so they move
+      // aside by its width as it arrives. In the bar's flow - the phone - they
+      // are not in its way and nothing shifts.
+      shift: getComputedStyle(brand).position === "absolute"
+        ? b.width + (parseFloat(getComputedStyle(navbar).columnGap) || 24)
+        : 0,
       // The handoff completes just as the lockup would have left the viewport.
       distance: Math.max(160, h.top + window.scrollY + h.height - navbar.getBoundingClientRect().height)
     };
@@ -338,7 +346,16 @@
 
     headline.style.transform = "translate(" + dx + "px, " + dy + "px) scale(" + s + ")";
     headline.style.opacity = String(1 - between(p, 0.72, 0.97));
-    brand.style.opacity = String(between(p, 0.72, 0.95));
+
+    // The links clear the space first, then the wordmark appears in it. Run on
+    // one curve the two cross over and the mark fades in on top of the first
+    // link; run from the start of the travel the gap opens early and stands
+    // empty. Between the two, the lockup itself is still arriving below the
+    // bar, so the space never reads as nothing.
+    if (menu && geo.shift) {
+      menu.style.transform = "translateX(" + (geo.shift * between(p, 0.60, 0.86)) + "px)";
+    }
+    brand.style.opacity = String(between(p, 0.86, 0.98));
 
     // Two lines cannot become one by transform alone, so on a phone the second
     // line leaves early and the first carries the movement.

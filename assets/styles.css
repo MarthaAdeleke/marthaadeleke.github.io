@@ -1780,6 +1780,18 @@
      gutter from collapsing once the window is under the reference width.
      Section backgrounds still run full-bleed. */
   @media (min-width: 1100px) {
+    /* Out of flow, so the links keep the head of the bar until the wordmark
+       actually arrives - reserving a slot for it left a gap beside the menu
+       that read as a mistake before anyone scrolled. Placed by the same
+       expression as the bar's padding so it lands on the content edge; its
+       static position would be the right-hand end, where the bar justifies. */
+    .nav-brand {
+      position: absolute;
+      left: max(var(--gutter), calc((100% - (1440px - 2 * var(--gutter))) / 2));
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
     .navbar,
     .hero,
     .works,
