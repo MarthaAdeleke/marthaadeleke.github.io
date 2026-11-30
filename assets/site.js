@@ -329,6 +329,8 @@
   // stays where the layout puts it.
   function settle() {
     park();
+    // Back under the bar: nothing is carrying it over any more.
+    headline.classList.remove("is-handing-off");
     headline.style.transform = "";
     headline.style.opacity = "";
     [].forEach.call(headline.children, function (w) { w.style.opacity = ""; });
@@ -354,8 +356,10 @@
 
   function measure() {
     headline.style.transform = "none";
+    if (menu) menu.style.transform = "";
     var h = headline.getBoundingClientRect();
     var b = brand.getBoundingClientRect();
+    var m = menu ? menu.getBoundingClientRect() : null;
     var stacked = getComputedStyle(headline).flexDirection.indexOf("column") === 0;
     // Match the wordmark against one line of the lockup, not the whole block:
     // stacked on a phone it is two lines deep and would scale to half the size.
@@ -378,6 +382,11 @@
       scale: scale,
       // The links move aside by exactly the room the wordmark needs.
       shift: shiftFor(),
+      // And, while the name is crossing them, by the room the name needs - so
+      // the width of it, where the links rest, and the bar's own gap.
+      width: h.width,
+      menuLeft: m ? m.left : 0,
+      gap: parseFloat(getComputedStyle(navbar).columnGap) || 24,
       // The handoff completes just as the lockup would have left the viewport.
       distance: Math.max(160, h.top + window.scrollY + h.height - navbar.getBoundingClientRect().height)
     };
@@ -414,13 +423,16 @@
     // of different sizes.
     headline.style.opacity = String(1 - between(p, 0.93, 1));
 
-    // The links clear the space first, then the wordmark appears in it. Run on
-    // one curve the two cross over and the mark fades in on top of the first
-    // link; run from the start of the travel the gap opens early and stands
-    // empty. Between the two, the lockup itself is still arriving below the
-    // bar, so the space never reads as nothing.
+    // Riding over the bar, the name crosses the links on its way in - so they
+    // give way to the name, not just to the mark it becomes. Each frame they
+    // sit one bar-gap right of wherever its edge now is, which closes as it
+    // shrinks and arrives, exactly, at the room the wordmark needs: at the end
+    // the name is the mark, so the two demands are the same number. They start
+    // giving way only once it is nearly on them, or the gap would open while
+    // the name was still well below the bar and stand there empty.
     if (menu && geo.shift) {
-      menu.style.transform = "translateX(" + (geo.shift * between(p, 0.60, 0.86)) + "px)";
+      var room = Math.max(geo.shift, geo.left + geo.width * s + geo.gap - geo.menuLeft);
+      menu.style.transform = "translateX(" + (room * between(p, 0.50, 0.70)) + "px)";
     }
     brand.style.opacity = String(between(p, 0.94, 1));
 
@@ -443,6 +455,8 @@
     // would lag a transform driven by the scroll wheel.
     headline.style.transition = "none";
     headline.style.willChange = "transform, opacity";
+    // Over the bar for as long as the handoff owns the name.
+    headline.classList.add("is-handing-off");
     measure();
     frame();
   }

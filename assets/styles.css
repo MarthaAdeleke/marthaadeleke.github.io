@@ -240,6 +240,18 @@
   }
   .headline > span { flex-shrink: 0; }
 
+  /* The handoff carries the name right up to the bar at full strength, so for
+     its duration the name has to travel over the bar rather than under it: the
+     bar is opaque and a layer up, and the name spent the last two thirds of the
+     journey being sliced off by its bottom edge. Only for its duration - the
+     script adds this when it takes the name over and drops it when it lets go,
+     so a page merely scrolling past a sticky bar, as it does for a reader who
+     asked for less motion, passes underneath as it should. */
+  .headline.is-handing-off {
+    position: relative;
+    z-index: 101;
+  }
+
   .tagline {
     display: flex;
     align-items: center;
@@ -1909,6 +1921,12 @@
     /* Both bars travel to the middle of the box and cross. */
     .navbar.is-open .nav-toggle__bar:first-child { transform: translateY(6px) rotate(45deg); }
     .navbar.is-open .nav-toggle__bar:last-child { transform: translateY(-6px) rotate(-45deg); }
+
+    /* The hero name rides above the bar for the scroll handoff, and the drop
+       panel lives inside the bar - so it cannot out-stack the name from in
+       there, whatever its own z-index. The whole bar steps over the name while
+       the panel is open instead, and drops back when it closes. */
+    .navbar.is-open { z-index: 102; }
 
     .nav-panel {
       position: fixed;
