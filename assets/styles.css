@@ -1041,6 +1041,14 @@
     gap: 40px;
     width: 100%;
   }
+  /* The rules down this column come from .about-section, and Experience is not
+     one, so it ran straight into Education with nothing between them. It takes
+     the same rule and the same 79 + 1. :not(:last-child) keeps it off whichever
+     block ends the column - Education today. */
+  .about-body > .experience:not(:last-child) {
+    padding-bottom: 79px;
+    border-bottom: 1px solid rgba(14, 14, 12, 0.3);
+  }
 
   .experience__row {
     display: flex;
@@ -2117,6 +2125,7 @@
     .about-section { flex-direction: column; gap: 24px; padding-bottom: 47px; }
     .about-section__content { width: 100%; gap: 20px; }
     .experience { gap: 32px; }
+    .about-body > .experience:not(:last-child) { padding-bottom: 47px; }
     .experience__row,
     .experience__row--continued { flex-direction: column; gap: 16px; justify-content: flex-start; }
     .experience__desc { flex-direction: column; gap: 8px; width: 100%; }
