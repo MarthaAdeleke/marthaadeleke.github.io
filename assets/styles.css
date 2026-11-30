@@ -142,9 +142,8 @@
     background-size: 100% 2px;
   }
 
-  /* Uppercase comes from .btn, which this is one of. */
+  /* Uppercase and 14px both come from .btn, which this is one of. */
   .nav-cta {
-    font-size: 14px;
     letter-spacing: 0;
   }
 
@@ -161,6 +160,13 @@
     border: 1px solid var(--ink);
     border-radius: 32px;
     box-shadow: 1px 3px 0 0 var(--ink);
+    /* Declared, not inherited. Without a size of its own a button took whatever
+       the section around it was set in - 16 in the footer, the work cards and
+       the experience column - and only the nav one, which overrode it, came out
+       at 14. They are all 14 now, and a button dropped into a section of any
+       other size will stay that way. The arrow is a fixed 24.545 x 12.274 and
+       never scaled with the text, so nothing else moves. */
+    font-size: 14px;
     font-weight: 700;
     white-space: nowrap;
     text-transform: uppercase;
