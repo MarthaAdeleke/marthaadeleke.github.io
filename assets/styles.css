@@ -384,13 +384,6 @@
     min-width: 0;
   }
 
-  .work__client {
-    margin-bottom: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.5;
-    letter-spacing: 0;
-  }
 
   .work__name {
     margin-bottom: 16px;
@@ -1787,7 +1780,6 @@
     color: var(--ink);
   }
   .work--next .tag { border-color: rgba(14, 14, 12, 0.5); font-size: 14px; }
-  .work--next .work__client { font-size: 14px; }
   .work--next .work__name { font-size: 16px; }
   .work--next .work__body p { font-size: 16px; }
   .work--next .work__media {
