@@ -1866,9 +1866,8 @@
      narrower than the reference the section's overflow:hidden was quietly
      cropping the third card. The slots share the column instead, and a
      narrower card is allowed to grow taller rather than lose its last line.
-     The tilted row is the shape this section is recognised by, so it is kept
-     down to 900, where a card still measures about 270 across. */
-  @media (min-width: 901px) and (max-width: 1439px) {
+     Below 1100 the row gives way to the staggered column instead. */
+  @media (min-width: 1100px) and (max-width: 1439px) {
     .quote-slot {
       flex: 1 1 0;
       width: auto;
@@ -2061,20 +2060,44 @@
     /* Left like SELECTED WORKS and FIELD NOTES once the section leaves the
        reference canvas. */
     .testimonials__title { width: 100%; text-align: left; }
-    /* Cards are a fixed 400px wide by design. Above 900 three of them still
-       share the row, narrowed; below it there is no width left to share, so
-       they stack and fill instead. */
-    @media (max-width: 900px) {
-      .quotes { flex-direction: column; align-items: center; width: 100%; gap: 32px; }
-      .quote-slot { width: 100%; height: auto; }
-      .quote { width: 100%; max-width: 400px; height: auto; min-height: 262px; transform: none; }
-      .quote-slot:nth-child(1) .quote,
-      .quote-slot:nth-child(2) .quote,
-      .quote-slot:nth-child(3) .quote { transform: none; }
-      .quote-slot:nth-child(1) .avatar,
-      .quote-slot:nth-child(2) .avatar,
-      .quote-slot:nth-child(3) .avatar { transform: none; }
+    /* Three cards abreast need 1248px, and squeezing them into less turns the
+       quotes into narrow ribbons. Under 1100 they take one row each instead,
+       as wide as the column allows up to 700, with every second card pushed to
+       the right edge. The offset is just column-minus-card, so it closes on its
+       own as the window narrows and is gone by the time a card fills the row —
+       the layout keeps shrinking rather than snapping to a new arrangement.
+       The tilt alternates with the alignment and hangs off the aligned corner,
+       so a card never swings away from the edge it is set against. */
+    .quotes {
+      display: block;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      gap: 0;
     }
+    .quote-slot {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+    }
+    .quote-slot:not(:last-child) { margin-bottom: 24px; }
+    .quote {
+      width: auto;
+      max-width: 700px;
+      height: auto;
+      min-height: 0;
+    }
+    .quote-slot:nth-child(odd) .quote { margin-left: 0; transform-origin: left top; }
+    .quote-slot:nth-child(2n) .quote { margin-left: auto; transform-origin: right top; }
+    .quote-slot:nth-child(1) .quote { transform: rotate(-2.5deg); }
+    .quote-slot:nth-child(2) .quote { transform: rotate(2deg); }
+    .quote-slot:nth-child(3) .quote { transform: rotate(-1.5deg); }
+    /* The avatars counter-rotate against the steeper desktop tilt; at this
+       gentler angle they simply ride with the card. */
+    .quote-slot:nth-child(1) .avatar,
+    .quote-slot:nth-child(2) .avatar,
+    .quote-slot:nth-child(3) .avatar { transform: none; }
     .quote__avatar { width: 48px; height: 48px; }
 
     .notes { flex-direction: column; gap: 40px; padding: 96px var(--gutter); }
