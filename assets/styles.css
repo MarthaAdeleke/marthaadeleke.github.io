@@ -776,13 +776,17 @@
   }
   .footer__wordmark span { flex-shrink: 0; }
 
+  /* Figma sets this column to 91px, which fits its four labels at 18px and
+     nothing else. Each link here also carries an arrow, so LINKEDIN measures
+     106 and hung past the box — far enough that the reveal's clip-path, which
+     bleeds only 12% of the width, sheared the stem off the L. The column takes
+     its width from the longest link instead; the right edge is what lines up. */
   .footer__links {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     flex-shrink: 0;
     gap: 16px;
-    width: 91px;
     font-size: 18px;
     font-weight: 700;
     line-height: 1.6;
