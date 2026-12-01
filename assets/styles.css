@@ -983,6 +983,7 @@
   .about-section--open { justify-content: center; }
 
   .about-section__label {
+    margin: 0;
     flex-shrink: 0;
     font-size: 20px;
     font-weight: 600;
@@ -1044,6 +1045,7 @@
   .experience__row--continued { justify-content: flex-end; }
 
   .experience__label {
+    margin: 0;
     flex-shrink: 0;
     font-size: 20px;
     font-weight: 600;
