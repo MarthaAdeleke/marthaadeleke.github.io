@@ -10,12 +10,19 @@
     font-display: swap;
   }
 
+  /* block, not swap. MARTHA ADELEKE sets 1329px wide in Kaneda at 308px but
+     2352 in Arial Narrow and 2869 in plain sans-serif - so swapping painted the
+     hero at nearly twice its width until the font landed, then snapped it back.
+     The face is preloaded, so it is normally there well inside the ~3s block
+     window and nothing shows at the wrong size; past that the fallback still
+     appears rather than leaving the headings blank. Manrope keeps swap: body
+     text should paint at once and its fallbacks are close in width. */
   @font-face {
     font-family: "Kaneda Gothic";
     src: url("fonts/kaneda-gothic-bold.otf") format("opentype");
     font-weight: 700;
     font-style: normal;
-    font-display: swap;
+    font-display: block;
   }
 
   :root {
