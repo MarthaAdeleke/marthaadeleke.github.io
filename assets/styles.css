@@ -94,10 +94,9 @@
      the reference composition is untouched. */
   .nav-panel { display: contents; }
 
-  /* The wordmark heads the bar at every width. It keeps its place from the
-     start - so nothing shifts when it appears - and the scroll handoff fades it
-     in as the hero name arrives on top of it. Without scripting there is no
-     handoff, so it is simply visible. */
+  /* The wordmark heads the bar at every width, visible from the first paint.
+     It used to fade in as the scrolling hero name landed on top of it; that
+     handoff is gone, and the hero name now stays in the hero. */
   .nav-brand {
     display: inline-flex;
     align-items: center;
@@ -109,13 +108,11 @@
     font-weight: 700;
     /* Condensed caps at nav size close up on each other. A hair of tracking
        opens the counters without loosening the mark into a different one; the
-       hero stays at zero, where its size makes the spacing already right, and
-       the handoff lands on this width rather than on this type size. */
+       hero stays at zero, where its size makes the spacing already right. */
     letter-spacing: 0.02em;
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .js .nav-brand { opacity: 0; }
 
   /* The toggle belongs to the mobile bar alone. */
   .nav-toggle { display: none; }
@@ -226,8 +223,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 84px;
-    padding: 8px var(--gutter) 160px;
+    /* Both were measured around a 232px-tall portrait in the row below. With
+       only two blocks of text under the headline, the old 84 and 160 left the
+       hero bottom-heavy. */
+    gap: 56px;
+    padding: 8px var(--gutter) 96px;
     background: var(--paper);
   }
 
@@ -245,8 +245,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    /* The scroll handoff scales this toward the bar from its own top-left. */
-    transform-origin: left top;
     gap: 36px;
     width: 100%;
     font-family: var(--display);
@@ -259,18 +257,6 @@
     color: var(--ink);
   }
   .headline > span { flex-shrink: 0; }
-
-  /* The handoff carries the name right up to the bar at full strength, so for
-     its duration the name has to travel over the bar rather than under it: the
-     bar is opaque and a layer up, and the name spent the last two thirds of the
-     journey being sliced off by its bottom edge. Only for its duration - the
-     script adds this when it takes the name over and drops it when it lets go,
-     so a page merely scrolling past a sticky bar, as it does for a reader who
-     asked for less motion, passes underneath as it should. */
-  .headline.is-handing-off {
-    position: relative;
-    z-index: 101;
-  }
 
   .tagline {
     display: flex;
@@ -285,16 +271,18 @@
     white-space: nowrap;
   }
 
+  /* Two text blocks, not three columns around a portrait: they bookend the
+     headline, sitting under its two ends. */
   .content {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 48px;
+    justify-content: space-between;
+    gap: 64px;
     width: 100%;
     max-width: 1238px;
   }
 
-  .feature { display: flex; flex: 1 0 0; min-width: 0; }
+  .feature { display: flex; flex: 0 1 440px; min-width: 0; }
 
   .feature--left {
     flex-direction: column;
@@ -324,27 +312,6 @@
   .feature--right p { flex: 1 0 0; min-width: 0; font-weight: 400; }
   .feature--right strong { font-weight: 400; }
 
-  .media {
-    position: relative;
-    flex: 0 1 352px;
-    margin: 0;
-    aspect-ratio: 352 / 232;
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--paper);
-  }
-  /* Percentages mirror the Figma crop: 476x760 image centred at top -292 in a 352x232 frame. */
-  .media img {
-    position: absolute;
-    left: 50%;
-    top: -125.86207%;
-    width: 135.22727%;
-    height: 327.58621%;
-    max-width: none;
-    object-fit: cover;
-    pointer-events: none;
-    transform: translateX(-50%);
-  }
 
   /* ---------- Selected Works ---------- */
 
@@ -638,31 +605,12 @@
     align-items: flex-start;
     overflow: hidden;
     gap: 160px;
-    padding: 160px var(--gutter);
+    /* The foot was set against a 420px-tall photo that no longer sits here. */
+    padding: 160px var(--gutter) 112px;
     background: var(--accent);
     color: var(--paper);
   }
 
-  .notes__media {
-    position: relative;
-    flex: 0 1 380px;
-    aspect-ratio: 380 / 420;
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--paper);
-  }
-  /* Figma flips the photo vertically and rotates it 178deg — together a mirrored 2deg tilt. */
-  .notes__media img {
-    position: absolute;
-    left: 59.61842%;
-    top: 64.80476%;
-    width: 324.53053%;
-    height: 165.25071%;
-    max-width: none;
-    object-fit: cover;
-    pointer-events: none;
-    transform: translate(-50%, -50%) rotate(178deg) scaleY(-1) scale(var(--z, 1));
-  }
 
   .notes__body {
     display: flex;
@@ -684,7 +632,10 @@
     letter-spacing: 0;
   }
 
+  /* Without the photo beside it the body runs the full width, so the intro
+     keeps its own measure rather than stretching to 1360. */
   .notes__intro {
+    max-width: 680px;
     font-size: 16px;
     font-weight: 400;
     line-height: 1.6;
@@ -879,10 +830,8 @@
 
   /* Case-study and article artwork eases in behind its frame on hover. The zoom
      rides a custom property so it composes with each crop's own transform. */
-  .work__media img,
-  .notes__media img { transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .work__media img { transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
   .work:hover { --z: 1.045; }
-  .notes__media:hover { --z: 1.045; }
 
   .work__media { transition: box-shadow 400ms ease; }
   .work:hover .work__media { box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55); }
@@ -1820,17 +1769,12 @@
      gutter from collapsing once the window is under the reference width.
      Section backgrounds still run full-bleed. */
   @media (min-width: 1100px) {
-    /* Out of flow, so the links keep the head of the bar until the wordmark
-       actually arrives - reserving a slot for it left a gap beside the menu
-       that read as a mistake before anyone scrolled. Placed by the same
-       expression as the bar's padding so it lands on the content edge; its
-       static position would be the right-hand end, where the bar justifies. */
-    .nav-brand {
-      position: absolute;
-      left: max(var(--gutter), calc((100% - (1440px - 2 * var(--gutter))) / 2));
-      top: 50%;
-      transform: translateY(-50%);
-    }
+    /* In flow, like every other item in the bar. It used to be absolute, out
+       at the content edge, because it was invisible until the scroll handoff
+       and a reserved slot read as a gap beside the menu; the script shifted
+       .nav-menu across to clear it on arrival. Now that it is simply always
+       there, the bar's own gap does that spacing, and .nav-menu's flex:1 tail
+       still carries the CTA to the far end. */
 
     .navbar,
     .hero,
@@ -1956,10 +1900,9 @@
     .navbar.is-open .nav-toggle__bar:first-child { transform: translateY(6px) rotate(45deg); }
     .navbar.is-open .nav-toggle__bar:last-child { transform: translateY(-6px) rotate(-45deg); }
 
-    /* The hero name rides above the bar for the scroll handoff, and the drop
-       panel lives inside the bar - so it cannot out-stack the name from in
-       there, whatever its own z-index. The whole bar steps over the name while
-       the panel is open instead, and drops back when it closes. */
+    /* The drop panel lives inside the bar, so it cannot out-stack anything on
+       the page from in there, whatever its own z-index. The whole bar steps up
+       while the panel is open instead, and drops back when it closes. */
     .navbar.is-open { z-index: 102; }
 
     .nav-panel {
@@ -2072,7 +2015,6 @@
     .feature { flex: 0 0 auto; width: 100%; }
     .feature__label { max-width: none; }
     .stats p { white-space: normal; }
-    .media { order: -1; flex: 0 0 auto; width: 100%; }
 
     /* Kaneda Gothic sets MARTHA at 2.013em and ADELEKE at 2.035em, so the pair is
        4.178em wide on top of the 36px gap. Taking the gap off the column and
@@ -2135,7 +2077,6 @@
     .quote__avatar { width: 48px; height: 48px; }
 
     .notes { flex-direction: column; gap: 40px; padding: 96px var(--gutter); }
-    .notes__media { flex: 0 0 auto; width: 100%; }
     .notes__body { flex: 0 0 auto; width: 100%; gap: 40px; }
     .note__title { font-size: 18px; }
 
