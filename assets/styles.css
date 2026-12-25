@@ -94,24 +94,21 @@
      the reference composition is untouched. */
   .nav-panel { display: contents; }
 
-  /* The wordmark heads the bar at every width, visible from the first paint.
-     It used to fade in as the scrolling hero name landed on top of it; that
-     handoff is gone, and the hero name now stays in the hero. */
+  /* The mark heads the bar at every width, visible from the first paint. It
+     replaced a text wordmark, so the <img> carries the name as its alt and
+     gives the link its accessible name. 38px squares it with the CTA beside
+     it and fills the bar's content box exactly. The art is ink-on-nothing,
+     so the paper reads through the face rather than sitting behind a white
+     disc. */
   .nav-brand {
     display: inline-flex;
     align-items: center;
-    font-family: var(--display);
-    /* The display face carries a small cap height for its em, so at the links'
-       own size the mark would sit under them rather than lead them. At 20 its
-       caps meet theirs and it reads as the wordmark again. */
-    font-size: 20px;
-    font-weight: 700;
-    /* Condensed caps at nav size close up on each other. A hair of tracking
-       opens the counters without loosening the mark into a different one; the
-       hero stays at zero, where its size makes the spacing already right. */
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-brand img {
+    display: block;
+    width: 38px;
+    height: 38px;
   }
 
   /* The toggle belongs to the mobile bar alone. */
@@ -1990,6 +1987,7 @@
     /* Which takes the current page's underline with it, so in here it keeps the
        dot. Stacked rows have no rhythm across for it to break, and against a
        full-width row it marks the line the way a bullet would. */
+    .nav-brand img { width: 32px; height: 32px; }
     .nav-panel .nav-link[aria-current="page"] { gap: 8px; }
     .nav-panel .nav-link[aria-current="page"]::before {
       content: "";
