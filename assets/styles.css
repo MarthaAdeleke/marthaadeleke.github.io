@@ -77,9 +77,7 @@
        gap you can see: .nav-menu grows into the free space, so what shows
        there is the width of its empty tail. */
     gap: 48px;
-    /* 13, not 20: the mark is 52 and now sets the bar's height, so the padding
-       gives back exactly what the mark took to keep the bar at its 78. */
-    padding: 13px var(--gutter);
+    padding: 20px var(--gutter);
     background: var(--paper);
   }
 
@@ -109,8 +107,8 @@
   }
   .nav-brand img {
     display: block;
-    width: 52px;
-    height: 52px;
+    width: 38px;
+    height: 38px;
   }
 
   /* The toggle belongs to the mobile bar alone. */
@@ -1989,8 +1987,7 @@
     /* Which takes the current page's underline with it, so in here it keeps the
        dot. Stacked rows have no rhythm across for it to break, and against a
        full-width row it marks the line the way a bullet would. */
-    /* The narrow bar is a fixed 64 with 12 of padding, so 40 fills it. */
-    .nav-brand img { width: 40px; height: 40px; }
+    .nav-brand img { width: 32px; height: 32px; }
     .nav-panel .nav-link[aria-current="page"] { gap: 8px; }
     .nav-panel .nav-link[aria-current="page"]::before {
       content: "";
