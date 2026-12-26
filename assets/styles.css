@@ -220,11 +220,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    /* Both were measured around a 232px-tall portrait in the row below. With
-       only two blocks of text under the headline, the old 84 and 160 left the
-       hero bottom-heavy. */
-    gap: 56px;
-    padding: 8px var(--gutter) 96px;
+    gap: 84px;
+    padding: 8px var(--gutter) 160px;
     background: var(--paper);
   }
 
@@ -268,18 +265,16 @@
     white-space: nowrap;
   }
 
-  /* Two text blocks, not three columns around a portrait: they bookend the
-     headline, sitting under its two ends. */
   .content {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 64px;
+    justify-content: center;
+    gap: 48px;
     width: 100%;
     max-width: 1238px;
   }
 
-  .feature { display: flex; flex: 0 1 440px; min-width: 0; }
+  .feature { display: flex; flex: 1 0 0; min-width: 0; }
 
   .feature--left {
     flex-direction: column;
@@ -308,6 +303,25 @@
   .feature--right { align-items: center; justify-content: flex-end; }
   .feature--right p { flex: 1 0 0; min-width: 0; font-weight: 400; }
   .feature--right strong { font-weight: 400; }
+
+  .media {
+    position: relative;
+    flex: 0 1 352px;
+    margin: 0;
+    aspect-ratio: 352 / 232;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  /* The file is cropped to the frame's own ratio, so this just fills it - the
+     previous portrait was placed by hand-tuned Figma percentages because its
+     476x760 had nothing to do with the shape of this box. */
+  .media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 
 
   /* ---------- Selected Works ---------- */
@@ -2013,6 +2027,7 @@
     .feature { flex: 0 0 auto; width: 100%; }
     .feature__label { max-width: none; }
     .stats p { white-space: normal; }
+    .media { order: -1; flex: 0 0 auto; width: 100%; }
 
     /* Kaneda Gothic sets MARTHA at 2.013em and ADELEKE at 2.035em, so the pair is
        4.178em wide on top of the 36px gap. Taking the gap off the column and
