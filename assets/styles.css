@@ -2206,19 +2206,16 @@
       font-size: 16px;
       text-align: left;
     }
-    /* Each row carries its own touch area, and the hover underline grows from
-       the left. justify-self stops the grid cell stretching the link across the
-       column: at full width the underline was a 1px ink rule the whole width of
-       the page, which read as a divider rather than a hover state - and far
-       heavier than the hairline above it or the button border beside it. The
-       link still hugs its own text, as it does on a wide screen. The row's
-       11px of padding is the touch area, so the line is drawn against the
-       content box - against the padding box it sat 11px adrift of the text and
-       read as a rule under the row rather than an underline on the label. */
+    /* Each row carries its own touch area and the full width of the column, so
+       the hover underline grows from the left across the whole row. Drawn in
+       currentColor it was a full-strength ink rule the width of the page, far
+       heavier than the hairline above it or the button border beside it: at
+       that length it wants the same 30% grey every other rule on paper uses.
+       Short and black is right for the wide layout, where the line is only as
+       long as the label. */
     .footer__links a {
-      justify-self: start;
       padding: 11px 0;
-      background-origin: content-box;
+      background-image: linear-gradient(rgba(14, 14, 12, 0.3), rgba(14, 14, 12, 0.3));
       background-position: 0 100%;
     }
 
