@@ -2105,9 +2105,12 @@
     .experience__detail { width: 100%; }
 
     .case { flex-direction: column; gap: 32px; padding: 32px var(--gutter) 64px; }
-    .case-toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px 20px; width: 100%; font-size: 14px; }
-    /* The desktop column stretches each link; in a wrapped row they must hug. */
-    .case-toc a { width: auto; }
+    /* Hidden here, not restacked. Sticking is what made it a contents list: it
+       is only worth its space if it travels with the reader. Laid flat in this
+       column it cannot stick, so it scrolled away about 200px into a 7700px
+       page and was absent for the rest - having first pushed the case title
+       down to make room for itself. The headings carry the structure instead. */
+    .case-toc { display: none; }
     /* .case turns column here, so flex-basis governs height and the cross axis
        falls back to content width. Without this the body grows to its widest
        child (the phone row) and drags the page past the viewport. */
@@ -2148,24 +2151,12 @@
     }
     .case-points-list { gap: 16px; }
 
-    .case-toc--narrow { width: 100%; }
     .case-head { width: 100%; }
     .case-plate { padding: 12px; border-radius: 12px; }
     .case-plate__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 
-    .next-case { gap: 32px; padding: 96px var(--gutter); }
-    .next-case__title { font-size: min(160px, calc((100vw - 2 * var(--gutter)) * 0.125)); }
-
-    .case { flex-direction: column; gap: 32px; padding: 32px var(--gutter) 64px; }
-    .case-toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px 20px; width: 100%; font-size: 14px; }
-    .case-toc a { width: auto; }
-    .case-body { gap: 48px; }
-    .case-title { font-size: 32px; }
-    .case-h2 { font-size: 28px; }
-    .case-meta { flex-wrap: wrap; gap: 24px 32px; }
     .case-table { width: 100%; }
     .case-table th, .case-table td { padding: 12px 16px; font-size: 16px; }
-    .case-solutions { gap: 40px; }
 
     /* The bands compose a desktop shot beside a phone shot at fixed pixel sizes
        and fixed offsets from centre. Neither survives a narrow column, so on

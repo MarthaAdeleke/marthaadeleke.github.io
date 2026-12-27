@@ -105,8 +105,23 @@
         spyTicking = false;
       });
     };
-    addEventListener("scroll", onSpy, { passive: true });
-    onSpy();
+
+    // Below 1100 the list is display:none, so this would read layout on every
+    // scroll to highlight something nobody can see - and phones are where that
+    // costs most. Bind it only while the list is on screen, and follow the
+    // breakpoint if the window crosses it.
+    var tocShown = matchMedia("(min-width: 1100px)");
+    var syncSpy = function () {
+      if (tocShown.matches) {
+        addEventListener("scroll", onSpy, { passive: true });
+        onSpy();
+      } else {
+        removeEventListener("scroll", onSpy);
+      }
+    };
+    syncSpy();
+    if (tocShown.addEventListener) tocShown.addEventListener("change", syncSpy);
+    else tocShown.addListener(syncSpy);
   }
 
   // Hairline under the navbar once the page has moved.
