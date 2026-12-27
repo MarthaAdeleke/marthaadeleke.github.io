@@ -2202,9 +2202,21 @@
       font-size: 16px;
       text-align: left;
     }
-    /* Each row carries its own touch area, and the hover underline now grows
-       from the left to follow the text. */
-    .footer__links a { padding: 11px 0; background-position: 0 100%; }
+    /* Each row carries its own touch area, and the hover underline grows from
+       the left. justify-self stops the grid cell stretching the link across the
+       column: at full width the underline was a 1px ink rule the whole width of
+       the page, which read as a divider rather than a hover state - and far
+       heavier than the hairline above it or the button border beside it. The
+       link still hugs its own text, as it does on a wide screen. The row's
+       11px of padding is the touch area, so the line is drawn against the
+       content box - against the padding box it sat 11px adrift of the text and
+       read as a rule under the row rather than an underline on the label. */
+    .footer__links a {
+      justify-self: start;
+      padding: 11px 0;
+      background-origin: content-box;
+      background-position: 0 100%;
+    }
 
     .footer__wordmark {
       order: 3;
