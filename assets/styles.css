@@ -297,7 +297,12 @@
     gap: 8px;
     width: 100%;
   }
-  .stats p { white-space: nowrap; }
+  /* Not nowrap. The column is (min(1238, 100vw - 80) - 352 - 96) / 2, which
+     is 286px at 1100 and only reaches these lines' length around 1274 - so
+     a one-line rule cut the first stat off mid-word behind the photo at
+     every width in between, 1200 and 1256 included. Wrapping costs one
+     line in that band and keeps the sentence whole, and it will not break
+     again when the copy changes. */
   .stats b { font-weight: 700; }
 
   .feature--right { align-items: center; justify-content: flex-end; }
@@ -2026,7 +2031,6 @@
     .content { flex-direction: column; align-items: flex-start; gap: 32px; }
     .feature { flex: 0 0 auto; width: 100%; }
     .feature__label { max-width: none; }
-    .stats p { white-space: normal; }
     .media { order: -1; flex: 0 0 auto; width: 100%; }
 
     /* Kaneda Gothic sets MARTHA at 2.013em and ADELEKE at 2.035em, so the pair is
